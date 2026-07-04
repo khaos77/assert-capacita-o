@@ -55,7 +55,14 @@ void SVC_Handler(void);
 void DebugMon_Handler(void);
 void PendSV_Handler(void);
 void SysTick_Handler(void);
+<<<<<<< HEAD
+void USART3_IRQHandler(void);
+void EXTI15_10_IRQHandler(void);
 void TIM6_DAC_IRQHandler(void);
+void TIM7_IRQHandler(void);
+=======
+void TIM6_DAC_IRQHandler(void);
+>>>>>>> 2985d60bbe9537711bdbd0ed6291a5cbd366c7ea
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */

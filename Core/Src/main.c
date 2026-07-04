@@ -25,7 +25,14 @@
 #include "usb_otg.h"
 #include "gpio.h"
 #include "Bsp.h"
+<<<<<<< HEAD
+#include "Sampler.h"
+#include "LedPwm.h"
+#include "SerialCmd.h"
+#include "Button.h"
+=======
 #include "LevelSensor.h"
+>>>>>>> 2985d60bbe9537711bdbd0ed6291a5cbd366c7ea
 #include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
@@ -99,6 +106,22 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_ETH_Init();
+<<<<<<< HEAD
+  MX_USART3_UART_Init();
+  MX_USB_OTG_FS_PCD_Init();
+  MX_ADC1_Init();
+  MX_TIM3_Init();
+  MX_TIM4_Init();
+  MX_TIM6_Init();
+  MX_TIM7_Init();
+  MX_TIM12_Init();
+  /* USER CODE BEGIN 2 */
+  Bsp_Init();
+  Sampler_Init();
+  LedPwm_Init();
+  SerialCmd_Init();
+  Button_Init();
+=======
   MX_TIM6_Init();
   MX_USART3_UART_Init();
   MX_USB_OTG_FS_PCD_Init();
@@ -110,6 +133,7 @@ int main(void)
   Bsp_StartTimerInterrupt();
 
   printf("Sistema Inicializado. Lendo nivel do tanque...\r\n");
+>>>>>>> 2985d60bbe9537711bdbd0ed6291a5cbd366c7ea
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -119,6 +143,63 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+<<<<<<< HEAD
+	  // Variáveis de controle estáticas
+	  	  static uint16_t timer_1s_cnt = 0;
+	  	  static uint8_t last_percent = 0;
+	  	  static uint8_t is_debouncing = 0;
+
+	  	  // 1. Tratamento do timer de 5ms e Impressão
+	  	  if (Bsp_GetAdcTriggerFlag()) {
+	  		  Bsp_ClearAdcTriggerFlag();
+
+	  		  timer_1s_cnt++;
+	  		  if (timer_1s_cnt >= 200) { // 200 amostras x 5ms = 1s
+	  			  timer_1s_cnt = 0;
+	  			  char msg[150];
+	  			  sprintf(msg, "VALUE: %d%% || LED1: %d%% aceso || LED2: %d%% aceso || LED3: %d%% aceso || STATE: %s\r\n",
+	  					  last_percent,
+	  					  LedPwm_GetDuty(1), LedPwm_GetDuty(2), LedPwm_GetDuty(3),
+	  					  Button_IsActive() ? "ON" : "OFF");
+	  			  Bsp_Print(msg);
+	  		  }
+
+	  		  // Se ativo, lê ADC por polling e atualiza filtro e LEDs
+	  		  if (Button_IsActive()) {
+	  			  uint16_t adc_val = Bsp_ReadAdcPolling();
+	  			  if (Sampler_ProcessSample(adc_val, &last_percent)) {
+	  				  LedPwm_UpdateSelected(last_percent);
+	  			  }
+	  		  }
+	  	  }
+
+	  	  // 2. Tratamento da interrupção do botão (EXTI)
+	  	  if (Bsp_GetExtiFlag()) {
+	  		  Bsp_ClearExtiFlag();
+
+	  		  // Só atende ao clique se não estiver no meio do tempo de proteção (debounce)
+	  		  if (is_debouncing == 0) {
+	  			  Button_Toggle();          // Muda o estado (Congela/Descongela) instantaneamente!
+	  			  is_debouncing = 1;        // Ativa a flag de proteção contra ruído
+	  			  Bsp_StartDebounceTimer(); // Inicia o timer de debounce (TIM7)
+	  		  }
+	  	  }
+
+	  	  // 3. Tratamento do timer de Debounce (TIM7)
+	  	  if (Bsp_GetDebounceFlag()) {
+	  		  Bsp_ClearDebounceFlag();
+	  		  Bsp_StopDebounceTimer();
+	  		  is_debouncing = 0; // O tempo de proteção passou. Botão liberado!
+	  	  }
+
+	  	  // 4. Tratamento de recepção de comandos pela UART
+	  	  if (Bsp_GetRxFlag()) {
+	  		  Bsp_ClearRxFlag();
+	  		  SerialCmd_ProcessByte(Bsp_GetRxByte());
+	  	  }
+	    }
+  /* USER CODE END 3 */
+=======
 /* 1. Timer estourou? (flag == true) */
 	if (Bsp_GetTimerFlag() == true)
 	{
@@ -148,6 +229,7 @@ int main(void)
 
   /* USER CODE END 3 */
   }
+>>>>>>> 2985d60bbe9537711bdbd0ed6291a5cbd366c7ea
 }
 
 /**
