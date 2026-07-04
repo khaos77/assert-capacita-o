@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ../Core/Src/tim.c:34:6:MX_TIM3_Init	48	static
 ../Core/Src/tim.c:78:6:MX_TIM4_Init	48	static
 ../Core/Src/tim.c:122:6:MX_TIM6_Init	24	static
@@ -8,3 +9,8 @@
 ../Core/Src/tim.c:297:6:HAL_TIM_MspPostInit	48	static
 ../Core/Src/tim.c:366:6:HAL_TIM_PWM_MspDeInit	16	static
 ../Core/Src/tim.c:404:6:HAL_TIM_Base_MspDeInit	16	static
+=======
+../Core/Src/tim.c:30:6:MX_TIM6_Init	24	static
+../Core/Src/tim.c:63:6:HAL_TIM_Base_MspInit	24	static
+../Core/Src/tim.c:83:6:HAL_TIM_Base_MspDeInit	16	static
+>>>>>>> origin/main

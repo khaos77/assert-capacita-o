@@ -56,8 +56,11 @@
 
 /* External variables --------------------------------------------------------*/
 extern TIM_HandleTypeDef htim6;
+<<<<<<< HEAD
 extern TIM_HandleTypeDef htim7;
 extern UART_HandleTypeDef huart3;
+=======
+>>>>>>> origin/main
 /* USER CODE BEGIN EV */
 
 /* USER CODE END EV */
@@ -201,6 +204,7 @@ void SysTick_Handler(void)
 /******************************************************************************/
 
 /**
+<<<<<<< HEAD
   * @brief This function handles USART3 global interrupt.
   */
 void USART3_IRQHandler(void)
@@ -229,6 +233,8 @@ void EXTI15_10_IRQHandler(void)
 }
 
 /**
+=======
+>>>>>>> origin/main
   * @brief This function handles TIM6 global interrupt, DAC1 and DAC2 underrun error interrupts.
   */
 void TIM6_DAC_IRQHandler(void)
@@ -242,6 +248,7 @@ void TIM6_DAC_IRQHandler(void)
   /* USER CODE END TIM6_DAC_IRQn 1 */
 }
 
+<<<<<<< HEAD
 /**
   * @brief This function handles TIM7 global interrupt.
   */
@@ -256,6 +263,8 @@ void TIM7_IRQHandler(void)
   /* USER CODE END TIM7_IRQn 1 */
 }
 
+=======
+>>>>>>> origin/main
 /* USER CODE BEGIN 1 */
 
 /* USER CODE END 1 */

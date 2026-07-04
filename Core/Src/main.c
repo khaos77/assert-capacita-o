@@ -25,10 +25,14 @@
 #include "usb_otg.h"
 #include "gpio.h"
 #include "Bsp.h"
+<<<<<<< HEAD
 #include "Sampler.h"
 #include "LedPwm.h"
 #include "SerialCmd.h"
 #include "Button.h"
+=======
+#include "LevelSensor.h"
+>>>>>>> origin/main
 #include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
@@ -102,6 +106,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_ETH_Init();
+<<<<<<< HEAD
   MX_USART3_UART_Init();
   MX_USB_OTG_FS_PCD_Init();
   MX_ADC1_Init();
@@ -116,6 +121,19 @@ int main(void)
   LedPwm_Init();
   SerialCmd_Init();
   Button_Init();
+=======
+  MX_TIM6_Init();
+  MX_USART3_UART_Init();
+  MX_USB_OTG_FS_PCD_Init();
+  MX_ADC1_Init();
+
+  /* USER CODE BEGIN 2 */
+  Bsp_Init();
+  LevelSensor_Init();
+  Bsp_StartTimerInterrupt();
+
+  printf("Sistema Inicializado. Lendo nivel do tanque...\r\n");
+>>>>>>> origin/main
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -125,6 +143,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+<<<<<<< HEAD
 	  // Variáveis de controle estáticas
 	  	  static uint16_t timer_1s_cnt = 0;
 	  	  static uint8_t last_percent = 0;
@@ -180,6 +199,37 @@ int main(void)
 	  	  }
 	    }
   /* USER CODE END 3 */
+=======
+/* 1. Timer estourou? (flag == true) */
+	if (Bsp_GetTimerFlag() == true)
+	{
+		/* 2. Limpa a flag */
+		Bsp_ClearTimerFlag();
+
+		/* 3. Leitura por polling do ADC */
+		uint32_t rawAdc = Bsp_ReadAdcPolling();
+
+		/* 4. Acumula a amostra */
+		LevelSensor_NewSample(rawAdc);
+
+		/* 5. Juntou as 20 amostras? */
+		if (LevelSensor_IsReady())
+		{
+			/* 6. Imprime e reinicia o ciclo */
+			uint8_t percentage = LevelSensor_GetPercentage();
+			float voltage = LevelSensor_GetVoltage();
+			uint32_t rawAvg = LevelSensor_GetRawAverage();
+
+			printf("Nivel: %3d%% | Tensao: %.2f V | Media Bruta: %lu\r\n", percentage, voltage, rawAvg);
+
+			/* Reinicia os acumuladores para o próximo segundo de leituras */
+			LevelSensor_Init();
+		}
+	}
+
+  /* USER CODE END 3 */
+  }
+>>>>>>> origin/main
 }
 
 /**

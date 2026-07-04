@@ -1,9 +1,15 @@
+<<<<<<< HEAD
 "./Core/Src/Button.o"
 "./Core/Src/LedPwm.o"
 "./Core/Src/Sampler.o"
 "./Core/Src/SerialCmd.o"
 "./Core/Src/adc.o"
 "./Core/Src/bsp.o"
+=======
+"./Core/Src/Bsp.o"
+"./Core/Src/LevelSensor.o"
+"./Core/Src/adc.o"
+>>>>>>> origin/main
 "./Core/Src/eth.o"
 "./Core/Src/gpio.o"
 "./Core/Src/main.o"

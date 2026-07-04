@@ -1,0 +1,6 @@
+../Core/Src/LevelSensor.c:11:6:LevelSensor_Init	1
+../Core/Src/LevelSensor.c:17:6:LevelSensor_NewSample	2
+../Core/Src/LevelSensor.c:24:6:LevelSensor_IsReady	2
+../Core/Src/LevelSensor.c:32:10:LevelSensor_GetRawAverage	1
+../Core/Src/LevelSensor.c:36:7:LevelSensor_GetVoltage	1
+../Core/Src/LevelSensor.c:40:9:LevelSensor_GetPercentage	1
