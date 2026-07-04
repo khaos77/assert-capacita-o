@@ -32,13 +32,36 @@ extern "C" {
 
 /* USER CODE END Includes */
 
+<<<<<<< HEAD
+extern TIM_HandleTypeDef htim3;
+
+extern TIM_HandleTypeDef htim4;
+
 extern TIM_HandleTypeDef htim6;
 
+extern TIM_HandleTypeDef htim7;
+
+extern TIM_HandleTypeDef htim12;
+
+=======
+extern TIM_HandleTypeDef htim6;
+
+>>>>>>> 2985d60bbe9537711bdbd0ed6291a5cbd366c7ea
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
 
+<<<<<<< HEAD
+void MX_TIM3_Init(void);
+void MX_TIM4_Init(void);
 void MX_TIM6_Init(void);
+void MX_TIM7_Init(void);
+void MX_TIM12_Init(void);
+
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
+=======
+void MX_TIM6_Init(void);
+>>>>>>> 2985d60bbe9537711bdbd0ed6291a5cbd366c7ea
 
 /* USER CODE BEGIN Prototypes */
 
